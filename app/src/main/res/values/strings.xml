@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Simple HTTP Proxy TV</string>
+    <string name="proxy_settings">Proxy Configuration</string>
+    <string name="proxy_profile">Профиль прокси</string>
+    <string name="select_proxy_profile">Выберите профиль</string>
+    <string name="proxy_host">Proxy Host</string>
+    <string name="proxy_port">Proxy Port</string>
+    <string name="proxy_username">Username (Optional)</string>
+    <string name="proxy_password">Password (Optional)</string>
+    <string name="start_proxy">Start Proxy Tunnel</string>
+    <string name="stop_proxy">Stop Proxy Tunnel</string>
+    <string name="autostart_on_boot">Autostart on Boot</string>
+    <string name="select_apps">Select Apps to Route</string>
+    <string name="no_apps_found">No apps found</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting...</string>
+    <string name="vpn_permission_required">VPN permission is required to run the tunnel.</string>
+</resources>

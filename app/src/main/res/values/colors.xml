@@ -1,0 +1,14 @@
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg_dark">#121212</color>
+    <color name="bg_card">#1E1E1E</color>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_variant">#1565C0</color>
+    <color name="accent">#FFB300</color>
+    <color name="text_primary">#E0E0E0</color>
+    <color name="text_secondary">#8D8D8D</color>
+    <color name="focus_highlight">#33FFB300</color>
+    <color name="red">#E53935</color>
+    <color name="green">#43A047</color>
+</resources>

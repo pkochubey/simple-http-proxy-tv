@@ -1,0 +1,68 @@
+## Built application files
+*.apk
+*.ap_
+*.aab
+
+## Generated files
+bin/
+gen/
+out/
+**/build/
+
+## Log files
+*.log
+
+## Local configuration files (sdk path, etc.)
+local.properties
+
+## IntelliJ/Android Studio
+*.iml
+.idea/
+.idea_modules/
+*.ipr
+*.iws
+
+## Gradle
+.gradle/
+build/
+*cachefile-*
+
+## Sensitive/Custom configuration files
+app/src/main/assets/proxy_profiles.json
+proxy_profiles.json
+
+## Mac OS
+.DS_Store
+
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## External native build folder
+.externalNativeBuild
+.cxx
+
+## Generated files
+/DerivedData/
+/Build/
+/Logs/
+/captures/
+
+## Kotlin
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.aar
+
+## Jupyter Notebook
+.ipynb_checkpoints
+
+## Created by some CI, e.g., Jenkins
+# https://publicobject.com/2014/03/11/ignoring-bin-and-target-in-git/
+# https://github.com/jenkinsci/jenkins/blob/master/.gitignore
+.recommenders
+
+proxy_profiles.json

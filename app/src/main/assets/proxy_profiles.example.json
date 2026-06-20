@@ -1,0 +1,10 @@
+[
+  {
+    "name": "MyProxy",
+    "protocol": "http",
+    "host": "1.1.1.1",
+    "port": "12345",
+    "username": "user",
+    "password": "pass"
+  }
+]
