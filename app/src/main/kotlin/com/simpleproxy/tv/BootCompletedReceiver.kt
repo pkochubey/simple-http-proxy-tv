@@ -7,6 +7,11 @@ import android.net.VpnService
 import android.util.Log
 
 class BootCompletedReceiver : BroadcastReceiver() {
+
+    companion object {
+        private const val TAG = "BootCompletedReceiver"
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) {
             return
@@ -36,7 +41,4 @@ class BootCompletedReceiver : BroadcastReceiver() {
         }
     }
 
-    companion object {
-        private const val TAG = "BootCompletedReceiver"
-    }
 }

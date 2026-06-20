@@ -16,4 +16,5 @@
     <string name="status_disconnected">Disconnected</string>
     <string name="status_connecting">Connecting...</string>
     <string name="vpn_permission_required">VPN permission is required to run the tunnel.</string>
+    <string name="invalid_proxy_address">Please enter a valid proxy host and port.</string>
 </resources>

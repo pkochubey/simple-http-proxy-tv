@@ -1,37 +1,78 @@
 # Simple HTTP Proxy TV
 
-Android-приложение для маршрутизации трафика выбранных приложений через HTTP/SOCKS прокси с использованием VPN-сервиса и TUN-интерфейса. Оптимизировано для Android TV / Leanback, но работает и на обычных устройствах.
+An Android application that routes traffic from selected apps through an HTTP proxy using a VPN service and a TUN interface. It is optimized for Android TV and Leanback devices, but also works on standard Android devices.
 
-## Описание
 
-Приложение создаёт VPN-туннель на уровне системы (через `VpnService` + TUN device) и передаёт весь трафик выбранных приложений на внешний HTTP-прокси. В качестве движка туннеля используется нативная Go-библиотека **tun2socks** (обёртка `com.ooimi.library:tun2socks`), которая эффективно маршрутизирует трафик из TUN-устройства в SOCKS/HTTP-прокси.
+![Simple HTTP Proxy TV interface](docs/android-tv-ui-mockup.png)
 
-## Возможности
+## Features
 
-- **VPN-туннель на уровне системы** — трафик перехватывается через TUN-устройство, не требует root
-- **Выбор приложений** — только выбранные приложения маршрутизируются через прокси
-- **Профили прокси** — предустановленные профили с быстрым переключением
-- **Ручная настройка** — произвольный хост, порт, логин, пароль
-- **Автозапуск** — туннель автоматически запускается после загрузки устройства
-- **Android TV / Leanback** — поддержка TV-интерфейса (двухколоночный layout, навигация пультом)
+- **System-level VPN tunnel** — intercepts traffic through a TUN interface without requiring root access
+- **Per-app routing** — routes only the selected applications through the proxy
+- **Proxy profiles** — supports predefined profiles for quick configuration
+- **Manual configuration** — accepts a custom host, port, username, and password
+- **Automatic startup** — can restore the proxy tunnel after the device boots
+- **Android TV support** — includes a two-column Leanback-friendly interface and remote navigation
+- **Foreground service** — keeps the VPN tunnel active with a persistent notification
 
-## Сборка
+## Requirements
+
+- Android 5.0 or newer (`minSdk 21`)
+- Android SDK 34
+- VPN connection permission
+- A reachable HTTP proxy server
+
+## Proxy Profiles
+
+Copy the example configuration:
+
+```text
+app/src/main/assets/proxy_profiles.example.json
+```
+
+to:
+
+```text
+app/src/main/assets/proxy_profiles.json
+```
+
+Then replace the example values with your proxy settings. The destination file is excluded from Git to avoid committing private proxy credentials.
+
+## Building
+
+Debug APK:
 
 ```bash
-# Debug APK
 ./gradlew assembleDebug
+```
 
-# Release APK
+Release APK:
+
+```bash
 ./gradlew assembleRelease
 ```
 
-APK будет в `app/build/outputs/apk/`.
+Generated APK files are placed under:
 
-## Использование
+```text
+app/build/outputs/apk/
+```
 
-1. Запустить приложение
-2. Выбрать профиль прокси из спиннера или ввести настройки вручную (host, port, username, password)
-3. Выбрать приложения, трафик которых нужно маршрутизировать через прокси
-4. Включить «Autostart on Boot» при необходимости
-5. Нажать «Start Proxy Tunnel»
-6. При первом запуске система запросит разрешение на создание VPN-подключения
+On Windows, use `gradlew.bat` instead of `./gradlew`.
+
+## Usage
+
+1. Launch the application.
+2. Select a proxy profile or enter the host, port, username, and password manually.
+3. Select the applications whose traffic should be routed through the proxy.
+4. Enable **Autostart on Boot** if required.
+5. Select **Start Proxy Tunnel**.
+6. Grant the Android VPN permission when prompted.
+
+Use **Stop Proxy Tunnel** to disconnect the VPN and stop proxy routing.
+
+## Security Notes
+
+- Proxy credentials are stored in the application's private preferences.
+- Traffic security depends on the configured proxy and the protocols used by routed applications.
+- Avoid committing `proxy_profiles.json` or other files containing private proxy credentials.

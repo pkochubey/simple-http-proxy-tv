@@ -25,6 +25,7 @@ class ProxyVpnService : VpnService() {
         private const val CHANNEL_ID = "proxy_vpn_service"
         private const val TAG = "ProxyVpnService"
         
+        @Volatile
         var isRunning = false
             private set
 
